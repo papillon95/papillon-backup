@@ -1,0 +1,63 @@
+{
+  "name": "papillon-backup",
+  "productName": "自动备份",
+  "version": "0.1.0",
+  "description": "自动备份：重要的文件夹自动备份到移动硬盘、U 盘或网盘的同步文件夹，误删、改坏了也能找回旧版本",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/fetch-font.mjs && electron .",
+    "test": "node --test test/*.cjs",
+    "dist:mac": "bash scripts/mac-dmg.sh",
+    "dist:win": "node scripts/fetch-font.mjs && electron-builder --win"
+  },
+  "build": {
+    "appId": "site.richbrian.backup",
+    "productName": "自动备份",
+    "copyright": "Copyright © 2026 richbrian.site",
+    "artifactName": "Backup-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "ui/**/*",
+      "build/tray*.png",
+      "build/icon.png",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "icon": "build/icon.png"
+    },
+    "dmg": {
+      "title": "自动备份 ${version}"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signtoolOptions": {
+        "sign": "./scripts/win-sign.js"
+      },
+      "icon": "build/icon-win.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "自动备份"
+    },
+    "afterPack": "./scripts/after-pack.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "author": "richbrian.site"
+}

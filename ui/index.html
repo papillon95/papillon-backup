@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>自动备份</title><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top">
+  <img src="icon.png" alt=""><b>自动备份</b><span class="muted sub">文件夹自动备份到移动硬盘、U 盘或网盘 · 误删、改坏了也能找回</span>
+</header>
+
+<main>
+  <!-- 还没有任务 -->
+  <section id="empty" class="hero" hidden>
+    <div class="emo" id="heroIco"></div>
+    <h1>把重要的文件夹自动备份起来</h1>
+    <p>选一个要备份的文件夹，再选备份到哪里（移动硬盘、U 盘，或者网盘的同步文件夹）。之后文件一有改动就会自动备份，不用管它。</p>
+    <button class="btn big" id="addHero">添加备份</button>
+    <ul class="points">
+      <li><span class="ck" data-i="check"></span>误删、改坏的文件，旧版本会保留 30 天，一键找回</li>
+      <li><span class="ck" data-i="check"></span>只读你的文件，从不改动、删除原来的文件夹</li>
+      <li><span class="ck" data-i="check"></span>备份盘没插时会等着，插上后自动接着备份</li>
+    </ul>
+  </section>
+
+  <!-- 任务列表 -->
+  <section id="listView" hidden>
+    <div class="row head">
+      <h2>备份任务</h2><span class="muted" id="sum"></span>
+      <span class="sp"></span>
+      <button class="btn ghost sm" id="pauseAll"></button>
+      <button class="btn sm" id="addTop"><span data-i="plus"></span>添加备份</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <label class="field">改过、删掉的旧版本保留
+    <select id="keepDays"><option value="7">7 天</option><option value="30">30 天</option><option value="90">90 天</option><option value="0">永久</option></select>
+  </label>
+  <label class="check"><input type="checkbox" id="atLogin"> 开机自动启动</label>
+  <span class="sp"></span>
+  <span class="muted" id="ver"></span>
+</footer>
+
+<!-- 添加备份 -->
+<div class="mask" id="addDlg" hidden>
+  <div class="dlg">
+    <h3>添加备份</h3>
+    <div class="pick">
+      <div class="lbl"><span class="num">1</span>要备份的文件夹</div>
+      <button class="pbox" id="pSrc"><span class="pi" data-i="folder"></span><span class="pt" id="tSrc">选择文件夹…</span></button>
+    </div>
+    <div class="pick">
+      <div class="lbl"><span class="num">2</span>备份到哪里</div>
+      <button class="pbox" id="pDest"><span class="pi" data-i="drive"></span><span class="pt" id="tDest">选择备份位置…</span></button>
+      <p class="muted hint">移动硬盘、U 盘都行；也可以选百度网盘、OneDrive、iCloud 云盘这类网盘的同步文件夹，备份会自动传到网盘上。</p>
+    </div>
+    <p class="note" id="addNote" hidden></p>
+    <div class="acts"><button class="btn ghost" id="addCancel">取消</button><button class="btn" id="addOk" disabled>开始备份</button></div>
+  </div>
+</div>
+
+<!-- 找回旧版本 -->
+<div class="mask" id="verDlg" hidden>
+  <div class="dlg wide">
+    <div class="row"><h3 id="verTitle"></h3><span class="sp"></span><button class="x" id="verClose" title="关闭" data-i="x"></button></div>
+    <p class="muted" id="verSub"></p>
+    <input class="search" id="verQ" placeholder="搜文件名…" autocomplete="off" spellcheck="false">
+    <div id="verList" class="vlist"></div>
+  </div>
+</div>
+
+<!-- 确认 / 提示 -->
+<div class="mask" id="askDlg" hidden>
+  <div class="dlg small">
+    <h3 id="askTitle"></h3>
+    <p id="askText"></p>
+    <div class="acts"><button class="btn ghost" id="askNo">取消</button><button class="btn" id="askYes"></button></div>
+  </div>
+</div>
+
+<div class="menu" id="menu" hidden></div>
+<div class="toasts" id="toasts"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

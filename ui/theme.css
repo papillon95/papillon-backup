@@ -1,0 +1,113 @@
+/* 和梭子同一套风格（颜色、字体、按钮、深色模式都照梭子的 style.css）。
+   快传、空间清理、剪贴板三个软件共用这一份，改的时候三个一起改。
+   Mac 用系统的苹方；Windows 用随软件带的思源黑体（Noto Sans SC，开源 OFL 许可），英文数字用 Segoe UI。 */
+@font-face { font-family: "Shuttle Sans"; src: url("fonts/NotoSansSC-VF.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #f8f8f6;
+  --panel: #ffffff;
+  --main: #ffffff;
+  --side: #f0efeb;
+  --text: #1f2328;
+  --text-soft: #3b3f45;
+  --muted: #8b8f96;
+  --border: #e6e5e1;
+  --hover: #e6e5e0;
+  --active: #dedcd6;
+  --accent: #2f6fde;
+  --accent-text: #fff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  --tool-bg: #f3f3f0;
+  --track: #ecebe6;
+  --ok: #1d6b33;
+  --ok-bg: #e6f6ea;
+  --danger: #c0392b;
+  --err: #a12a2a;
+  --err-bg: #fdecec;
+  --warn-bg: #fff7e6;
+  --warn-text: #8a5a00;
+  --mark: #fde68a;
+  --toast: #23231f;
+  --shadow: 0 2px 10px rgba(20, 20, 15, 0.06), 0 0 0 1px rgba(20, 20, 15, 0.04);
+  --shadow-up: 0 10px 30px rgba(20, 20, 15, 0.12), 0 0 0 1px rgba(20, 20, 15, 0.05);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1a19;
+    --panel: #242423;
+    --main: #1a1a19;
+    --side: #1f1f1e;
+    --text: #e9e8e4;
+    --text-soft: #d4d3ce;
+    --muted: #8f8e89;
+    --border: #353533;
+    --hover: #2b2b2a;
+    --active: #333331;
+    --accent: #5b8ff0;
+    --accent-soft: color-mix(in srgb, var(--accent) 16%, var(--panel));
+    --tool-bg: #262625;
+    --track: #333331;
+    --ok: #8fe0a5;
+    --ok-bg: #1f3a27;
+    --danger: #e5675a;
+    --err: #f2a3a3;
+    --err-bg: #45201f;
+    --warn-bg: #3d3214;
+    --warn-text: #f3d48a;
+    --mark: #6b5a1a;
+    --toast: #3a3a38;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    --shadow-up: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+}
+:root.os-win { --font: "Shuttle Sans", "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+:root.os-win body { font-weight: 450; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { background: var(--bg); color: var(--text); font: 14px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); font-size: 13px; }
+.sp { flex: 1; }
+::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 38%, transparent); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; min-height: 40px; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
+
+/* 顶栏：Mac 的红绿灯嵌在左边，Windows 的最小化 / 关闭按钮叠在右边；整条可以拖动窗口 */
+.top { -webkit-app-region: drag; height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: var(--panel); border-bottom: 1px solid var(--border); user-select: none; }
+.top button, .top input, .top select, .top a, .top label { -webkit-app-region: no-drag; }
+.top img { width: 22px; height: 22px; border-radius: 6px; }
+.top b { font-size: 15px; font-weight: 600; }
+:root.os-mac .top { padding-left: 84px; }
+:root.os-win .top { padding-right: 150px; height: 48px; }
+
+/* 按钮：和梭子一样，主按钮蓝色，其他白底细边框 */
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); padding: 7px 15px; border-radius: 8px; font-weight: 600; font-size: 13.5px; white-space: nowrap; transition: filter .12s, background .12s, border-color .12s; }
+.btn:hover { filter: brightness(1.06); }
+.btn:disabled { opacity: .45; cursor: default; filter: none; }
+.btn.ghost { background: var(--panel); color: var(--text); border-color: var(--border); font-weight: 500; }
+.btn.ghost:hover { border-color: var(--muted); filter: none; }
+.btn.sm { padding: 4px 11px; font-size: 12.5px; border-radius: 7px; }
+.btn.big { padding: 10px 40px; font-size: 15px; border-radius: 10px; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.link { border: 0; background: none; color: var(--accent); padding: 0; font-size: inherit; }
+.link:hover { text-decoration: underline; }
+.card { background: var(--panel); box-shadow: var(--shadow); border-radius: 12px; padding: 16px 18px; }
+.card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; }
+.search { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; outline: none; background: var(--panel); }
+.search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+select { padding: 3px 8px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel); }
+kbd { font-family: inherit; background: var(--tool-bg); border: 1px solid var(--border); border-radius: 5px; padding: 0 6px; font-size: 12px; }
+
+.toasts { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 60; }
+.toast { background: var(--toast); color: #fff; border-radius: 10px; padding: 9px 12px 9px 14px; display: flex; gap: 10px; align-items: center; max-width: 480px; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); font-size: 13px; animation: up .18s; }
+.toast .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button { border: 0; background: rgba(255, 255, 255, .14); color: #fff; border-radius: 6px; padding: 3px 9px; font-size: 12.5px; }
+.toast button:hover { background: rgba(255, 255, 255, .24); }
+@keyframes up { from { transform: translateY(6px); opacity: 0; } }
